@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports · Football Analysis</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="/css/app.css">
+<script src="/vendor/jquery/jquery.min.js" defer></script>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+<script type="module" src="/js/pages/report.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<main class="container-fluid px-4 pb-5">
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <div class="me-auto">
+      <h1 class="h4 page-title mb-0" id="r-title">Report</h1>
+      <div class="text-muted small" id="r-sub"></div>
+    </div>
+    <a class="btn btn-outline-primary" id="r-open"><i class="bi bi-play-fill"></i> Workspace</a>
+    <a class="btn btn-outline-primary" id="r-highlights"><i class="bi bi-film"></i> Player highlights</a>
+    <div class="input-group w-auto"><span class="input-group-text">Cutoff</span><input class="form-control font-monospace" id="r-cutoff" placeholder="auto" size="9" aria-label="Report cutoff (video time)"><button class="btn btn-outline-secondary" id="r-apply" type="button">Apply</button></div>
+    <div class="dropdown">
+      <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-download"></i> Export</button>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item export" data-format="xlsx" href="#">Excel workbook (.xlsx)</a></li>
+        <li><a class="dropdown-item export" data-format="csv" href="#">All tables — CSV (.zip)</a></li>
+        <li><a class="dropdown-item export" data-format="events-csv" href="#">Events only — CSV</a></li>
+        <li><a class="dropdown-item export" data-format="json" href="#">JSON backup</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li class="px-3"><div class="form-check small"><input class="form-check-input" type="checkbox" id="r-media-src"><label class="form-check-label" for="r-media-src">Include video source link</label></div></li>
+      </ul>
+    </div>
+  </div>
+  <div id="r-warnings"></div>
+  <div class="row g-3" id="r-content"></div>
+</main>
+</body>
+</html>

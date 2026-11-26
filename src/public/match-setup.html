@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match setup · Football Analysis</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="/css/app.css">
+<script src="/vendor/jquery/jquery.min.js" defer></script>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+<script type="module" src="/js/pages/match-setup.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<main class="container-fluid px-4 pb-5">
+  <h1 class="h4 page-title mb-3" id="page-title">New match</h1>
+  <form id="match-form" novalidate>
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <div class="card mb-3"><div class="card-header"><strong>Match details</strong></div><div class="card-body row g-2">
+          <div class="col-12"><label class="form-label" for="title">Match title <span class="text-danger">*</span></label><input class="form-control" id="title" maxlength="200" required></div>
+          <div class="col-md-6"><label class="form-label" for="team">Team analysed <span class="text-danger">*</span></label><select class="form-select" id="team" required></select><div class="form-text">"F" (for) and Zone A refer to this team.</div></div>
+          <div class="col-md-6"><label class="form-label" for="opponent">Opponent</label><input class="form-control" id="opponent" maxlength="120"></div>
+          <div class="col-md-6"><label class="form-label" for="date">Date</label><input class="form-control" id="date" type="date"></div>
+          <div class="col-md-6"><label class="form-label" for="correction">Timestamp correction (ms)</label><input class="form-control" id="correction" type="number" min="0" max="60000" step="100" value="1000"><div class="form-text">Subtracted from the paused video time to allow for reaction delay (video time, any speed).</div></div>
+          <div class="col-12"><label class="form-label" for="notes">Notes</label><textarea class="form-control" id="notes" rows="2" maxlength="4000"></textarea></div>
+        </div></div>
+        <div class="card mb-3"><div class="card-header"><strong>Video</strong> <span id="media-status" class="ms-2"></span></div><div class="card-body">
+          <ul class="nav nav-tabs mb-3" role="tablist">
+            <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-drive" type="button" role="tab">Google Drive link</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-upload" type="button" role="tab">Upload file</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-cached" type="button" role="tab">Cached videos</button></li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="tab-drive" role="tabpanel">
+              <label class="form-label" for="drive-url">Public Google Drive file link</label>
+              <div class="input-group"><input class="form-control" id="drive-url" placeholder="https://drive.google.com/file/d/…/view" maxlength="2048"><button class="btn btn-outline-primary" id="drive-import" type="button"><i class="bi bi-cloud-download"></i> Import</button></div>
+              <div class="form-text">The file must be shared with "anyone with the link" and allow downloading. No Google account or API key is needed. The video is downloaded once to the server cache, then played from there with full seeking.</div>
+            </div>
+            <div class="tab-pane fade" id="tab-upload" role="tabpanel">
+              <label class="form-label" for="upload-file">MP4 video (H.264/AAC recommended)</label>
+              <div class="input-group"><input class="form-control" id="upload-file" type="file" accept="video/mp4,video/quicktime,video/x-matroska,.mp4,.m4v,.mov,.mkv"><button class="btn btn-outline-primary" id="upload-btn" type="button"><i class="bi bi-upload"></i> Upload</button></div>
+            </div>
+            <div class="tab-pane fade" id="tab-cached" role="tabpanel"><select class="form-select" id="cached-media" aria-label="Cached videos"></select></div>
+          </div>
+          <div id="media-progress" class="mt-3 hidden">
+            <div class="d-flex small mb-1"><span id="media-progress-label" class="me-auto"></span><span id="media-progress-bytes"></span></div>
+            <div class="progress progress-thin"><div class="progress-bar" id="media-progress-bar" role="progressbar"></div></div>
+            <div class="mt-2 d-flex gap-2">
+              <button class="btn btn-sm btn-outline-secondary hidden" id="media-cancel" type="button">Cancel import</button>
+              <button class="btn btn-sm btn-outline-primary hidden" id="media-retry" type="button">Retry</button>
+              <button class="btn btn-sm btn-outline-danger hidden" id="media-remove" type="button">Remove cached file</button>
+            </div>
+            <div id="media-error" class="alert alert-danger py-2 mt-2 small hidden"></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card mb-3"><div class="card-header"><strong>Format &amp; lineup</strong></div><div class="card-body">
+          <div class="row g-2 mb-3">
+            <div class="col-md-6"><label class="form-label" for="format">Match format</label>
+              <select class="form-select" id="format"><option value="5">5-a-side</option><option value="6" selected>6-a-side</option><option value="7">7-a-side</option><option value="8">8-a-side</option><option value="9">9-a-side</option><option value="11">11-a-side</option><option value="custom">Custom…</option></select></div>
+            <div class="col-md-6"><label class="form-label" for="players-on-pitch">Players on the pitch</label><input class="form-control" id="players-on-pitch" type="number" min="1" max="11" value="6"></div>
+          </div>
+          <div class="form-text mb-2">Starting lineup slots map to numpad keys 1–9 (slots 10–11: Num / and Num *). Slots are positions in the lineup, not shirt numbers; substitutes take over the slot of the player they replace.</div>
+          <div id="lineup-slots" class="row g-2 mb-3"></div>
+          <label class="form-label">Substitutes</label>
+          <div id="subs-list" class="d-flex flex-wrap gap-2"></div>
+          <div class="form-text" id="no-players-hint"></div>
+        </div></div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary" type="submit" id="save-btn"><i class="bi bi-check-lg"></i> Save and open workspace</button>
+          <a class="btn btn-outline-secondary" href="/">Cancel</a>
+        </div>
+        <div id="form-error" class="alert alert-danger mt-3 hidden" role="alert"></div>
+      </div>
+    </div>
+  </form>
+</main>
+</body>
+</html>

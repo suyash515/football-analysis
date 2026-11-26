@@ -1,0 +1,9 @@
+node_modules
+data
+.env
+.git
+tests
+test-results
+playwright-report
+*.md
+!README.md

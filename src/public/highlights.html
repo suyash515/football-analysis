@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player highlights · Football Analysis</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="/css/app.css">
+<script src="/vendor/jquery/jquery.min.js" defer></script>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+<script type="module" src="/js/pages/highlights.js"></script>
+</head>
+<body class="workspace" data-bs-theme="dark">
+<div class="ws-root">
+  <header class="ws-header">
+    <a href="/" class="btn btn-sm btn-outline-light" title="Back to matches" aria-label="Back to matches"><i class="bi bi-arrow-left"></i></a>
+    <span class="title"><i class="bi bi-film me-1"></i>Player highlights · <span id="h-title">Loading…</span></span>
+    <span class="small text-muted" id="h-sub"></span>
+    <span class="ms-auto"></span>
+    <a class="btn btn-sm btn-outline-light" id="link-workspace" title="Tagging workspace"><i class="bi bi-play-fill"></i> Workspace</a>
+    <a class="btn btn-sm btn-outline-light" id="link-report" title="Reports"><i class="bi bi-bar-chart"></i> Reports</a>
+  </header>
+  <div class="hl-toolbar">
+    <div class="input-group input-group-sm hl-player-pick">
+      <label class="input-group-text" for="hl-player"><i class="bi bi-person-fill me-1"></i>Player</label>
+      <select class="form-select" id="hl-player"></select>
+    </div>
+    <div class="input-group input-group-sm w-auto">
+      <label class="input-group-text" for="hl-action">Action</label>
+      <select class="form-select" id="hl-action"><option value="">All actions</option></select>
+    </div>
+    <div class="input-group input-group-sm w-auto">
+      <label class="input-group-text" for="hl-role">Role</label>
+      <select class="form-select" id="hl-role"><option value="">All roles</option></select>
+    </div>
+    <div class="input-group input-group-sm w-auto" title="Seconds of video before and after each event">
+      <label class="input-group-text" for="hl-lead">Before</label>
+      <input class="form-control" type="number" id="hl-lead" min="0" max="60" step="1" value="5" aria-label="Seconds before each event">
+      <label class="input-group-text" for="hl-trail">After</label>
+      <input class="form-control" type="number" id="hl-trail" min="0" max="60" step="1" value="5" aria-label="Seconds after each event">
+      <span class="input-group-text">s</span>
+    </div>
+    <div class="form-check form-switch mb-0">
+      <input class="form-check-input" type="checkbox" role="switch" id="hl-auto" checked>
+      <label class="form-check-label small" for="hl-auto">Auto-advance</label>
+    </div>
+  </div>
+  <div class="ws-main">
+    <section aria-label="Video">
+      <div class="ws-video-wrap">
+        <video id="video" preload="auto" playsinline aria-label="Highlight video"></video>
+        <div class="ws-video-overlay hl-overlay" id="hl-overlay"></div>
+        <div id="video-status" class="position-absolute top-50 start-50 translate-middle text-center hidden"></div>
+      </div>
+      <div class="ws-controls">
+        <div class="hl-reel" id="hl-reel" aria-label="Highlight reel: click a clip to play it"></div>
+        <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+          <div class="btn-group btn-group-sm" role="group" aria-label="Clip navigation">
+            <button class="btn btn-outline-light" id="b-prev" type="button" title="Previous clip (P)" aria-label="Previous clip"><i class="bi bi-skip-start-fill"></i></button>
+            <button class="btn btn-outline-light" id="b-replay" type="button" title="Replay clip (R)" aria-label="Replay clip"><i class="bi bi-arrow-counterclockwise"></i></button>
+            <button class="btn btn-light" id="b-play" type="button" title="Play / pause (Space)" aria-label="Play"><i class="bi bi-play-fill"></i></button>
+            <button class="btn btn-outline-light" id="b-next" type="button" title="Next clip (N)" aria-label="Next clip"><i class="bi bi-skip-end-fill"></i></button>
+          </div>
+          <span class="font-monospace small" id="t-clip">—</span>
+          <div class="btn-group btn-group-sm ws-rate" role="group" aria-label="Playback speed" id="rate-group"></div>
+          <span class="ms-auto small text-muted" id="t-total"></span>
+          <button class="btn btn-sm btn-outline-light" id="b-mute" type="button" aria-label="Mute"><i class="bi bi-volume-up"></i></button>
+        </div>
+        <div class="small text-muted mt-1"><kbd>Space</kbd> play/pause · <kbd>N</kbd>/<kbd>P</kbd> next/previous clip · <kbd>R</kbd> replay · <kbd>←</kbd>/<kbd>→</kbd> ±2 s · <kbd>↑</kbd>/<kbd>↓</kbd> speed</div>
+      </div>
+    </section>
+    <aside class="ws-panel" aria-label="Clips">
+      <h6 id="hl-count">Clips</h6>
+      <div id="hl-list" class="hl-list"></div>
+      <div class="small text-muted mt-2">Clips include only events where the player's involvement was explicitly recorded. Being on the pitch is not involvement.</div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

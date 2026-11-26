@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actions & shortcuts · Football Analysis</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="/css/app.css">
+<script src="/vendor/jquery/jquery.min.js" defer></script>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+<script type="module" src="/js/pages/actions.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<main class="container-fluid px-4">
+  <div class="row g-3">
+    <div class="col-xl-8">
+      <div class="card">
+        <div class="card-header d-flex align-items-center"><strong class="me-auto">Action library</strong>
+          <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" id="show-archived"><label class="form-check-label small" for="show-archived">Show archived</label></div>
+        </div>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+          <thead class="table-light"><tr><th>Category</th><th>Label</th><th>Code</th><th>Key</th><th>Direction</th><th>Stops play</th><th title="Open the player chooser when tagged">Ask player</th><th>Enabled</th><th class="text-end"></th></tr></thead>
+          <tbody id="action-rows"></tbody>
+        </table></div>
+        <div class="card-body border-top small text-muted">
+          <strong>Direction:</strong> letter = F (for your team), Shift + letter = A (against). For shots/goals F/A means whose attempt; for fouls, handballs and ball out it means who receives the decision or restart (ball out is an assumption — confirm it); for technical actions it means the <em>acting team</em>. Built-in command actions (substitution, play restart, end of period) cannot be re-created by custom actions. Actions used by tags are archived, never deleted. <strong>Ask player:</strong> pressing the key opens a player chooser (slot number keys pick the player) whenever the action credits one of your players; opponent actions never ask.
+        </div>
+      </div>
+      <form class="card mt-3" id="new-action-form">
+        <div class="card-header"><strong>New custom action</strong></div>
+        <div class="card-body row g-2 align-items-end">
+          <div class="col-md-3"><label class="form-label small" for="na-label">Label</label><input class="form-control" id="na-label" maxlength="60" required></div>
+          <div class="col-md-2"><label class="form-label small" for="na-code">Code</label><input class="form-control" id="na-code" pattern="[a-z][a-z0-9_]{1,39}" placeholder="e.g. press_won" required></div>
+          <div class="col-md-2"><label class="form-label small" for="na-category">Category</label><input class="form-control" id="na-category" maxlength="40" value="Custom" required></div>
+          <div class="col-md-2"><label class="form-label small" for="na-key">Key</label><select class="form-select" id="na-key"></select></div>
+          <div class="col-md-2"><label class="form-label small" for="na-dir">Direction</label><select class="form-select" id="na-dir"><option value="FA">F / A</option><option value="FAU">F / A / Unknown</option><option value="optional">Optional</option></select></div>
+          <div class="col-md-1"><button class="btn btn-primary w-100" type="submit">Add</button></div>
+        </div>
+      </form>
+    </div>
+    <div class="col-xl-4">
+      <div class="card">
+        <div class="card-header"><strong>Workspace keys</strong></div>
+        <div class="card-body">
+          <label class="form-label small" for="zone-key">Zone toggle key</label>
+          <div class="input-group mb-2"><select class="form-select" id="zone-key"></select><button class="btn btn-outline-primary" id="save-zone-key" type="button">Save</button></div>
+          <div class="form-text mb-3">Backquote (<kbd>`</kbd>) is the default so Tab keeps normal focus navigation. Tab can be used only inside the workspace's explicit <em>tagging focus mode</em> (exit with Esc).</div>
+          <table class="table table-sm small mb-0" id="shortcut-map"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

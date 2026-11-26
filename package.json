@@ -1,0 +1,41 @@
+{
+  "name": "football-analysis",
+  "version": "1.0.0",
+  "description": "Football Analysis — keyboard-first manual football match video tagging and analysis platform",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node scripts/seed.js",
+    "seed:demo": "node scripts/seed.js --demo-roster",
+    "hash-password": "node scripts/hash-password.js",
+    "generate-secret": "node -e \"console.log(require('node:crypto').randomBytes(48).toString('base64url'))\"",
+    "test": "node --test --test-concurrency=1 \"tests/unit/**/*.test.js\" \"tests/integration/**/*.test.js\"",
+    "test:unit": "node --test \"tests/unit/**/*.test.js\"",
+    "test:integration": "node --test --test-concurrency=1 \"tests/integration/**/*.test.js\"",
+    "test:e2e": "playwright test",
+    "smoke:drive": "node scripts/drive-smoke-test.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/multipart": "^10.1.9",
+    "@fastify/static": "^11.0.0",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "exceljs": "^4.4.0",
+    "fastify": "^5.12.8",
+    "fastify-plugin": "^5.1.0",
+    "fflate": "^0.8.3",
+    "jquery": "^3.8.0",
+    "mongodb": "^6.22.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teams & players · Football Analysis</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="/css/app.css">
+<script src="/vendor/jquery/jquery.min.js" defer></script>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+<script type="module" src="/js/pages/teams.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<main class="container-fluid px-4">
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <div class="card">
+        <div class="card-header d-flex align-items-center"><strong class="me-auto">Teams</strong>
+          <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" id="show-archived-teams"><label class="form-check-label small" for="show-archived-teams">Archived</label></div>
+        </div>
+        <ul class="list-group list-group-flush" id="team-list"></ul>
+        <form class="card-body border-top" id="team-form">
+          <label class="form-label small" for="team-name">New team</label>
+          <div class="input-group"><input class="form-control" id="team-name" maxlength="120" placeholder="Team name" required><button class="btn btn-primary" type="submit">Add</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="card" id="players-card">
+        <div class="card-header d-flex align-items-center gap-2">
+          <strong class="me-auto" id="players-title">Players</strong>
+          <button class="btn btn-sm btn-outline-secondary" id="rename-team" type="button"><i class="bi bi-pencil"></i> Rename team</button>
+          <button class="btn btn-sm btn-outline-danger" id="archive-team" type="button"><i class="bi bi-archive"></i> Archive team</button>
+          <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" id="show-archived-players"><label class="form-check-label small" for="show-archived-players">Archived</label></div>
+        </div>
+        <div class="table-responsive"><table class="table align-middle mb-0">
+          <thead class="table-light"><tr><th class="w-auto">#</th><th>Name</th><th>Position</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+          <tbody id="player-rows"></tbody>
+        </table></div>
+        <form class="card-body border-top row g-2 align-items-end" id="player-form">
+          <div class="col-sm-2"><label class="form-label small" for="p-number">Shirt #</label><input class="form-control" id="p-number" type="number" min="0" max="999"></div>
+          <div class="col-sm-5"><label class="form-label small" for="p-name">Name</label><input class="form-control" id="p-name" maxlength="80" required></div>
+          <div class="col-sm-3"><label class="form-label small" for="p-position">Position (optional)</label><input class="form-control" id="p-position" maxlength="40"></div>
+          <div class="col-sm-2"><button class="btn btn-primary w-100" type="submit">Add player</button></div>
+          <div class="form-text">Editing a name never changes historical matches — each match keeps its own roster snapshot. Players are archived, never deleted.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

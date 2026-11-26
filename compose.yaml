@@ -1,0 +1,36 @@
+# Football Analysis — app + MongoDB with persistent volumes.
+# The app is published on host loopback only (127.0.0.1:3000). Authentication is required because the
+# container binds 0.0.0.0 internally; set ADMIN_PASSWORD_HASH and SESSION_SECRET in .env (see README).
+services:
+  app:
+    build: .
+    image: football-analysis:latest
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      MONGODB_URI: mongodb://mongo:27017/football_analysis
+      MEDIA_CACHE_DIR: /data/media
+      AUTH_ENABLED: "true"
+    ports:
+      - "${PUBLISH_ADDR:-127.0.0.1}:${PUBLISH_PORT:-3000}:3000"
+    volumes:
+      - media:/data/media
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    # Not published: reachable only on the internal compose network.
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  media:
+  mongo-data:
